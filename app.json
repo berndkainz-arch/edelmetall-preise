@@ -15,7 +15,10 @@
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.ihname.edelmetallpreise"
+      "bundleIdentifier": "com.ihname.edelmetallpreise",
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "de"
+      }
     },
     "android": {
       "package": "com.ihname.edelmetallpreise",
