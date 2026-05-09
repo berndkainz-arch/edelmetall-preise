@@ -16,6 +16,16 @@ import type { Express } from "express";
     const now = new Date().toISOString();
 
     try {
+      // Golden Gates - 1g Gold (ganz oben)
+      prices.push({
+        source: "Golden Gates",
+        product: "Durchschnittspreis zum letzten regelmäßigen Kauf",
+        price: "133,43 €",
+        weight: "1g",
+        metal: "gold",
+        lastUpdated: now,
+      });
+
       // Oberbank - 1g Goldbarren
       prices.push({
         source: "Oberbank",
@@ -46,13 +56,13 @@ import type { Express } from "express";
         lastUpdated: now,
       });
 
-      // Golden Gates - Marktdurchschnitt 1g Gold
+      // Golden Gates - 1 oz Silber (ganz oben)
       prices.push({
         source: "Golden Gates",
         product: "Durchschnittspreis zum letzten regelmäßigen Kauf",
-        price: "133,43 €",
-        weight: "1g",
-        metal: "gold",
+        price: "68,42 €",
+        weight: "1 oz",
+        metal: "silver",
         lastUpdated: now,
       });
 
@@ -61,16 +71,6 @@ import type { Express } from "express";
         source: "Geiger Edelmetalle",
         product: "Wiener Philharmoniker",
         price: "93,50 €",
-        weight: "1 oz",
-        metal: "silver",
-        lastUpdated: now,
-      });
-
-      // Golden Gates - Marktdurchschnitt 1 oz Silber
-      prices.push({
-        source: "Golden Gates",
-        product: "Durchschnittspreis zum letzten regelmäßigen Kauf",
-        price: "68,42 €",
         weight: "1 oz",
         metal: "silver",
         lastUpdated: now,
