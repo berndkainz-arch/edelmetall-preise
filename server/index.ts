@@ -237,14 +237,55 @@ function setupErrorHandler(app: express.Application) {
   setupErrorHandler(app);
 
   const port = parseInt(process.env.PORT || "5000", 10);
-  server.listen(
-    {
-      port,
-      host: "0.0.0.0",
-      reusePort: true,
-    },
-    () => {
-      log(`express server serving on port ${port}`);
-    },
-  );
+
+  async function freePort(p: number): Promise<void> {
+    try {
+      const fs = await import("fs");
+      const data = fs.readFileSync("/proc/net/tcp", "utf-8");
+      const portHex = p.toString(16).padStart(4, "0").toUpperCase();
+      for (const line of data.split("\n")) {
+        if (line.includes(`:${portHex} `)) {
+          const inode = line.trim().split(/\s+/)[9];
+          const pids = fs.readdirSync("/proc").filter((d) => /^\d+$/.test(d));
+          for (const pid of pids) {
+            try {
+              const fds = fs.readdirSync(`/proc/${pid}/fd`);
+              for (const fd of fds) {
+                const link = fs.readlinkSync(`/proc/${pid}/fd/${fd}`);
+                if (link === `socket:[${inode}]`) {
+                  process.kill(parseInt(pid), 9);
+                  log(`Killed process ${pid} that was using port ${p}`);
+                }
+              }
+            } catch {}
+          }
+          break;
+        }
+      }
+    } catch (e) {
+      log(`Could not free port: ${e}`);
+    }
+  }
+
+  async function startServer(retries = 3): Promise<void> {
+    return new Promise((resolve, reject) => {
+      server.listen({ port, host: "0.0.0.0", reusePort: true }, () => {
+        log(`express server serving on port ${port}`);
+        resolve();
+      });
+      server.once("error", async (err: NodeJS.ErrnoException) => {
+        if (err.code === "EADDRINUSE" && retries > 0) {
+          log(`Port ${port} in use, freeing it...`);
+          await freePort(port);
+          await new Promise((r) => setTimeout(r, 1500));
+          server.removeAllListeners("error");
+          startServer(retries - 1).then(resolve).catch(reject);
+        } else {
+          reject(err);
+        }
+      });
+    });
+  }
+
+  await startServer();
 })();
