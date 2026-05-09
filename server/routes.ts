@@ -46,11 +46,31 @@ import type { Express } from "express";
         lastUpdated: now,
       });
 
+      // Golden Gates - Marktdurchschnitt 1g Gold
+      prices.push({
+        source: "Golden Gates",
+        product: "Marktdurchschnitt",
+        price: "133,43 €",
+        weight: "1g",
+        metal: "gold",
+        lastUpdated: now,
+      });
+
       // Geiger Edelmetalle - 1 oz Silber Wiener Philharmoniker
       prices.push({
         source: "Geiger Edelmetalle",
         product: "Wiener Philharmoniker",
         price: "93,50 €",
+        weight: "1 oz",
+        metal: "silver",
+        lastUpdated: now,
+      });
+
+      // Golden Gates - Marktdurchschnitt 1 oz Silber
+      prices.push({
+        source: "Golden Gates",
+        product: "Marktdurchschnitt",
+        price: "68,42 €",
         weight: "1 oz",
         metal: "silver",
         lastUpdated: now,
