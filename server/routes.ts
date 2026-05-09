@@ -1,5 +1,9 @@
 import type { Express } from "express";
   import { createServer, type Server } from "node:http";
+  import path from "node:path";
+  import { fileURLToPath } from "node:url";
+
+  const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
   interface PriceData {
     source: string;
@@ -84,6 +88,11 @@ import type { Express } from "express";
   }
 
   export async function registerRoutes(app: Express): Promise<Server> {
+    // Datenschutzerklärung
+    app.get('/datenschutz', (req, res) => {
+      res.sendFile(path.join(__dirname, 'templates', 'datenschutz.html'));
+    });
+
     // API Route für Preise
     app.get('/api/prices', async (req, res) => {
       try {
