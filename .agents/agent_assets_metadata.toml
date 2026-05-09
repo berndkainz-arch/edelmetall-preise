@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "dbh_BByadkBAq9idfxwka"
+uri = "file://attached_assets/icon_preview_1.png"
+type = "image"
+title = "gold bar silver coin icon"
+
+[[generated]]
+id = "rnNyYdjeR1aBK3BR_wkPI"
+uri = "file://attached_assets/icon_preview_2.png"
+type = "image"
+title = "gold coin philharmoniker icon"
+
+[[generated]]
+id = "1oCiCAINmsdsD0q1ejM-8"
+uri = "file://attached_assets/icon_preview_3.png"
+type = "image"
+title = "gold price chart icon"
