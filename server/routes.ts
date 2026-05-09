@@ -49,7 +49,7 @@ import type { Express } from "express";
       // Golden Gates - Marktdurchschnitt 1g Gold
       prices.push({
         source: "Golden Gates",
-        product: "Marktdurchschnitt",
+        product: "Durchschnittspreis zum letzten regelmäßigen Kauf",
         price: "133,43 €",
         weight: "1g",
         metal: "gold",
@@ -69,7 +69,7 @@ import type { Express } from "express";
       // Golden Gates - Marktdurchschnitt 1 oz Silber
       prices.push({
         source: "Golden Gates",
-        product: "Marktdurchschnitt",
+        product: "Durchschnittspreis zum letzten regelmäßigen Kauf",
         price: "68,42 €",
         weight: "1 oz",
         metal: "silver",
